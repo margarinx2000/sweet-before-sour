@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>SWEET BEFORE SOUR — a palm-sap tapper's season</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game"></canvas>
+
+  <!-- in-game HUD -->
+  <div id="hud" class="hidden">
+    <div id="hud-left">
+      <div id="hud-day">DAY 1 / 30</div>
+      <div id="hud-shift">DAWN SHIFT</div>
+      <div id="hud-weather">☀ Clear</div>
+    </div>
+    <div id="hud-center">
+      <div id="shiftbar"><div id="shiftbar-fill"></div></div>
+      <div id="hud-clock">the sap is sweet…</div>
+    </div>
+    <div id="hud-right">
+      <div class="hud-stat"><span class="hud-label">COINS</span><span id="hud-money">20</span></div>
+      <div class="hud-stat"><span class="hud-label">POTS HELD</span><span id="hud-pots">0</span></div>
+      <div class="hud-stat"><span class="hud-label">LIME POTS</span><span id="hud-lime">3</span></div>
+    </div>
+    <button id="btn-pause" title="Pause (P)">II</button>
+    <button id="btn-mute" title="Mute (M)">♪</button>
+  </div>
+
+  <!-- inventory strip -->
+  <div id="invbar" class="hidden">
+    <div class="inv-title">CARRIED POTS</div>
+    <div id="inv-chips"><span class="inv-empty">none yet — collect a hanging pot</span></div>
+  </div>
+
+  <!-- crown action panel -->
+  <div id="panel" class="hidden">
+    <div id="panel-head">
+      <span id="panel-title">PALM 1</span>
+      <span id="panel-status"></span>
+      <button id="panel-close" title="Close">×</button>
+    </div>
+    <div id="panel-health" class="meter-row"><span class="meter-label">STALK</span><div class="meter"><div id="health-fill"></div></div><span id="health-text"></span></div>
+    <div id="panel-pot" class="hidden">
+      <div class="meter-row"><span class="meter-label">FILL</span><div class="meter"><div id="fill-fill"></div></div><span id="fill-text"></span></div>
+      <div class="meter-row"><span class="meter-label">FERMENT</span><div class="meter ferment"><div id="ferment-fill"></div><i class="zone" style="left:35%"></i><i class="zone" style="left:60%"></i><i class="zone" style="left:85%"></i></div><span id="ferment-text"></span></div>
+    </div>
+    <div id="panel-note"></div>
+    <div id="panel-btns"></div>
+  </div>
+
+  <div id="banner" class="hidden"></div>
+  <div id="toast" class="hidden"></div>
+
+  <!-- title screen -->
+  <div id="screen-title" class="screen">
+    <div class="title-kicker">A NIRA TAPPER'S SEASON</div>
+    <h1 class="game-title">SWEET<br>BEFORE SOUR</h1>
+    <div class="title-sub">Thirty days in the crowns of the sugar palms. Shave the flower stalks, hang your clay pots, and race the oldest clock in the grove: fresh sap turns sweet, then wine, then vinegar — whether you are watching or not.</div>
+    <button class="big-btn" id="btn-play">BEGIN THE SEASON</button>
+    <button class="ghost-btn hidden" id="btn-continue">CONTINUE — DAY 1</button>
+    <div class="howto">
+      <div class="howto-title">HOW TO WORK THE GROVE</div>
+      <p><b>Click a crown</b> to send the tapper across the ropes. He can only work where he stands.</p>
+      <p><b>Thin shave</b> — a slow, gentle drip. The stalk stays healthy and flows all season.<br>
+      <b>Deep cut</b> — the pot fills twice as fast today, but the stalk is wounded. Wound it again and the crown must rest for days.</p>
+      <p><b>Every pot ferments in real time:</b> <span class="st-sweet">sweet</span> → <span class="st-turning">turning</span> → <span class="st-wine">wine</span> → <span class="st-vinegar">vinegar</span>. Watch the gauge above each pot. <b>Lime pots</b> (few!) ferment at half speed — save them for the far crowns.</p>
+      <p><b>At market</b> the sugar maker pays best, but only for sweet sap. The toddy buyer takes turning and wine. The vinegar collector takes anything, cheap. Sell the wrong pot to the wrong buyer and most of its value is gone.</p>
+      <p><b>Rain</b> dilutes the sap. <b>Hot days</b> ferment it faster. At season's end your score is everything you earned, minus damaged crowns and spoiled pots.</p>
+    </div>
+    <div class="title-note">Mouse / touch. Sound on is nicer. Progress saves at every market.</div>
+  </div>
+
+  <!-- market -->
+  <div id="screen-market" class="screen hidden">
+    <h2 class="screen-title" id="market-title">EVENING MARKET</h2>
+    <div class="screen-note" id="market-note">Sell each pot to the buyer who wants it. Unsold pots keep fermenting.</div>
+    <div id="market-list"></div>
+    <div id="market-shop">
+      <span id="shop-text">Lime-treated pot — slows fermentation by half</span>
+      <button class="ghost-btn" id="btn-buy-lime">BUY · 5 COINS</button>
+    </div>
+    <div id="market-total"></div>
+    <button class="big-btn" id="btn-market-next">BEGIN DUSK SHIFT</button>
+  </div>
+
+  <!-- pause -->
+  <div id="screen-pause" class="screen hidden">
+    <h2 class="screen-title">RESTING</h2>
+    <button class="big-btn" id="btn-resume">BACK TO THE CROWNS</button>
+    <button class="ghost-btn" id="btn-restart">RESTART SEASON</button>
+    <button class="ghost-btn" id="btn-quit-title">QUIT TO TITLE</button>
+  </div>
+
+  <!-- season end -->
+  <div id="screen-end" class="screen hidden">
+    <div class="title-kicker">THE SEASON IS OVER</div>
+    <h2 class="screen-title" id="end-title">SWEET BEFORE SOUR</h2>
+    <div id="end-rows"></div>
+    <div id="end-score"></div>
+    <div class="screen-note" id="end-note"></div>
+    <button class="big-btn" id="btn-again">TAP ANOTHER SEASON</button>
+    <button class="ghost-btn" id="btn-end-title">TITLE</button>
+  </div>
+</div>
+<script type="importmap">
+{ "imports": { "three": "./lib/three.module.js" } }
+</script>
+<script type="module" src="game.js"></script>
+</body>
+</html>
